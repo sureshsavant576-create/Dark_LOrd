@@ -1,3 +1,5 @@
+# Allowlist: only runtime files enter the image. This keeps .env files,
+# SQLite databases, tests, docs, and .git out of the build context.
 *
 !package.json
 !server/

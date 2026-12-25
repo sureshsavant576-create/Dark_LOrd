@@ -16,10 +16,15 @@ function validateImageDataUrl(value) {
     throw Object.assign(new Error('The image must be valid and no larger than 150 KB.'), { status: 400 });
   }
   const valid = type === 'png'
-    ? bytes.length >= 33 && bytes.subarray(0, signatures.png.length).equals(signatures.png)
+    // signature + IHDR chunk header + IEND trailer (rejects polyglot appends)
+    ? bytes.length >= 45 && bytes.subarray(0, signatures.png.length).equals(signatures.png)
+      && bytes.readUInt32BE(8) === 13 && bytes.toString('ascii', 12, 16) === 'IHDR'
+      && bytes.subarray(bytes.length - 12).equals(Buffer.from([0, 0, 0, 0, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82]))
     : type === 'jpeg'
-      ? bytes.length >= 4 && bytes.subarray(0, signatures.jpeg.length).equals(signatures.jpeg) && bytes.at(-2) === 0xff && bytes.at(-1) === 0xd9
-      : bytes.length >= 12 && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP';
+      ? bytes.length >= 6 && bytes.subarray(0, signatures.jpeg.length).equals(signatures.jpeg)
+        && ![0x00, 0xd8, 0xd9].includes(bytes[3]) && bytes.at(-2) === 0xff && bytes.at(-1) === 0xd9
+      : bytes.length >= 16 && bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP'
+        && bytes.readUInt32LE(4) === bytes.length - 8 && ['VP8 ', 'VP8L', 'VP8X'].includes(bytes.toString('ascii', 12, 16));
   if (!valid) throw Object.assign(new Error('The file content does not match a supported image format.'), { status: 400 });
   return value;
 }

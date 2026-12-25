@@ -15,8 +15,8 @@ function eligibilityFor(userId,equipmentId){
   const missing=requirements.filter(r=>r.mandatory&&!r.completed);
   const user=db.prepare('SELECT role,study_year FROM users WHERE id=?').get(userId);
   const seniorOnly=requirements.some(r=>r.mandatory)&&user?.role==='student';
-  const eligible=seniorOnly?user.study_year>=3:missing.length===0;
-  return {eligible,missing,requirements,requiresSupervision:requirements.some(r=>r.requires_supervision),studyYear:user?.study_year??null,seniorOnly,reason:seniorOnly&&!eligible?'Only 3rd- and 4th-year students can access this equipment.':null};
+  const eligible=!user?false:seniorOnly?user.study_year>=3:missing.length===0;
+  return {eligible,missing,requirements,requiresSupervision:requirements.some(r=>r.requires_supervision),studyYear:user?.study_year??null,seniorOnly,reason:!user?'Unknown user.':seniorOnly&&!eligible?'Only 3rd- and 4th-year students can access this equipment.':null};
 }
 
 module.exports={requirementsFor,eligibilityFor};

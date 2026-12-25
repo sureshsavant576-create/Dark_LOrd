@@ -7,7 +7,10 @@ const {
   MAX_RATE_LIMIT_BUCKETS,
   assertQueryIdentity,
   assertBodyIdentity,
-  securityHeaders
+  securityHeaders,
+  issueSession,
+  hashPassword,
+  verifyPassword
 }=require('../server/security');
 
 test('demo session cookie is signed, HttpOnly and bound to its user id',()=>{
@@ -56,4 +59,18 @@ test('HTTP security headers include browser isolation defaults',()=>{
   assert.equal(headers.get('X-Frame-Options'),'DENY');
   assert.match(headers.get('Content-Security-Policy'),/frame-ancestors 'none'/);
   assert.match(headers.get('Strict-Transport-Security'),/max-age=31536000/);
+});
+
+test('password hashing is salted scrypt and verifies only the right password',()=>{
+  const a=hashPassword('correct horse battery'),b=hashPassword('correct horse battery');
+  assert.match(a,/^scrypt\$/);assert.notEqual(a,b,'per-password salt');
+  assert.equal(verifyPassword('correct horse battery',a),true);
+  assert.equal(verifyPassword('wrong password',a),false);
+  assert.equal(verifyPassword('correct horse battery','not-a-hash'),false);
+  assert.equal(verifyPassword('correct horse battery',null),false);
+});
+
+test('password session cookie carries kind and revocable session id',()=>{
+  const cookie=issueSession(17,{secure:false,kind:'password',jti:'a'.repeat(43)}),pair=cookie.split(';',1)[0];
+  assert.deepEqual(readDemoSession({headers:{cookie:pair}}),{userId:17,kind:'password',jti:'a'.repeat(43)});
 });

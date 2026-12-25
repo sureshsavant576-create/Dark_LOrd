@@ -1,9 +1,30 @@
+# Dependencies (none at runtime, but keep tooling installs out)
 node_modules/
+
+# Environment / secrets — only the placeholder example is tracked
 .env*
 !.env.example
-data/*.sqlite
-*.log
+
+# Local SQLite databases and journals (created + seeded on first run)
+data/
+*.sqlite
 *.sqlite-wal
 *.sqlite-shm
+*.sqlite-journal
+*.db
+
+# Uploaded files, if a future version stores them on disk
+# (current condition photos are validated data URLs inside SQLite)
+uploads/
+
+# Logs and coverage
+*.log
+coverage/
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+
+# OS / editor noise
 .DS_Store
 Thumbs.db

@@ -3,46 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f4f5f3" />
-  <meta name="description" content="Turn student project requirements into technically matched, fairly allocated access to shared college laboratory resources." />
-  <title>LabLink · GenAI Campus Lab Resource Exchange</title>
-  <link rel="stylesheet" href="/styles.css?v=lablink-ui-4" />
+  <meta name="theme-color" content="#1e6b47" />
+  <meta name="description" content="LabLink — shared campus laboratory equipment: search across departments, request slots fairly, track collection and return." />
+  <title>LabLink · Campus Lab Resource Exchange</title>
+  <link rel="stylesheet" href="/styles.css?v=lablink-ui-6" />
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to main content</a>
   <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="/" aria-label="LabLink home"><span class="brand-mark">L</span><span>lablink<span class="brand-dot">.</span></span></a>
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="LabLink sidebar">
+      <a class="brand" href="/" aria-label="LabLink home"><span class="brand-mark" aria-hidden="true">L</span><span>lablink<span class="brand-dot">.</span></span></a>
       <div class="campus-label">CAMPUS WORKSPACE</div>
       <nav class="nav-list" aria-label="Main navigation">
-        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Home</span></button>
-        <button class="nav-item" data-view="discover"><span class="nav-icon">⌕</span><span>Discover</span><kbd>/</kbd></button>
-        <button class="nav-item student-nav" data-view="planner"><span class="nav-icon">⤷</span><span>Project planner</span></button>
-        <button class="nav-item student-nav" data-view="projects"><span class="nav-icon">▣</span><span>My projects</span></button>
-        <button class="nav-item student-nav" data-view="waitlist"><span class="nav-icon">↻</span><span>Equipment waitlist</span><span class="nav-count" id="waitlist-count">0</span></button>
-        <button class="nav-item tracking-nav hidden" data-view="tracking"><span class="nav-icon">▦</span><span>Equipment tracking</span></button>
-        <button class="nav-item" data-view="bookings"><span class="nav-icon">▤</span><span id="requests-nav-label">My requests</span><span class="nav-count" id="request-count">0</span></button>
-        <button class="nav-item faculty-nav hidden" data-view="review"><span class="nav-icon">✓</span><span>Review requests</span><span class="nav-count" id="pending-count">0</span></button>
-        <button class="nav-item admin-nav hidden" data-view="insights"><span class="nav-icon">▥</span><span>Resource insights</span></button>
+        <button type="button" class="nav-item active" data-view="home" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Home</span></button>
+        <button type="button" class="nav-item" data-view="discover"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Discover</span><kbd aria-hidden="true">/</kbd></button>
+        <button type="button" class="nav-item student-nav" data-view="planner"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 16.5v-5a3 3 0 0 1 3-3h6a3 3 0 0 0 3-3"/></svg><span>Project planner</span></button>
+        <button type="button" class="nav-item student-nav" data-view="projects"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12"/><path d="M4 20h16"/><path d="M10 20v-5h4v5"/></svg><span>My projects</span></button>
+        <button type="button" class="nav-item student-nav" data-view="waitlist"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/><path d="M12 8v4l2.5 2.5"/></svg><span>Equipment waitlist</span><span class="nav-count" id="waitlist-count">0</span></button>
+        <button type="button" class="nav-item tracking-nav hidden" data-view="tracking"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg><span>Equipment tracking</span></button>
+        <button type="button" class="nav-item" data-view="bookings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span id="requests-nav-label">My requests</span><span class="nav-count" id="request-count">0</span></button>
+        <button type="button" class="nav-item faculty-nav hidden" data-view="review"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span>Review requests</span><span class="nav-count" id="pending-count">0</span></button>
+        <button type="button" class="nav-item admin-nav hidden" data-view="insights"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Resource insights</span></button>
       </nav>
       <div class="sidebar-spacer"></div>
       <div class="sidebar-profile" aria-label="Current member">
-        <span class="sidebar-profile-avatar" id="sidebar-profile-avatar">AS</span>
-        <span class="sidebar-profile-details"><strong id="sidebar-profile-name">Campus member</strong><small id="sidebar-profile-meta">Student</small></span>
+        <span class="sidebar-profile-avatar" id="sidebar-profile-avatar" aria-hidden="true">–</span>
+        <span class="sidebar-profile-details"><strong id="sidebar-profile-name">Loading…</strong><small id="sidebar-profile-meta">Campus workspace</small></span>
       </div>
-      <div class="sidebar-footer"><span class="status-dot"></span> Campus demo <span class="footer-muted">· v1.0</span></div>
+      <div class="sidebar-footer"><span class="status-dot" aria-hidden="true"></span><span id="auth-mode-label">Demo persona — not a real login</span><span class="footer-muted">v1.0</span></div>
     </aside>
     <main class="main-area">
       <header class="topbar">
-        <button class="mobile-menu icon-button" aria-label="Open navigation" data-action="menu">☰</button>
-        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Home</strong></div>
-        <div class="topbar-right"><label class="user-switch"><span class="user-avatar" id="user-avatar">AS</span><select id="user-select" aria-label="Choose demo role and user"></select></label></div>
+        <button type="button" class="mobile-menu icon-button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar" data-action="menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash" aria-hidden="true">/</span><strong id="breadcrumb-current">Home</strong></div>
+        <div class="topbar-right">
+          <span class="demo-badge" id="demo-badge" title="Demo personas are for trying LabLink. They are not password authentication.">Demo persona</span>
+          <label class="user-switch"><span class="user-avatar" id="user-avatar" aria-hidden="true">–</span><span class="sr-only">Choose demo persona (not a real login)</span><select id="user-select" aria-label="Choose demo persona (not a real login)"></select></label>
+          <button type="button" class="icon-button" data-action="theme" aria-label="Switch to dark mode" title="Toggle dark mode"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg></button>
+          <button type="button" class="secondary-button account-button" data-action="account">Account</button>
+        </div>
       </header>
-      <section class="content" id="content" aria-live="polite"></section>
+      <section class="content" id="content" aria-live="polite" aria-busy="true" tabindex="-1">
+        <div class="empty-state loading-state" role="status"><span class="spinner" aria-hidden="true"></span><strong>Loading LabLink…</strong><p>Connecting to the campus workspace.</p></div>
+      </section>
+      <noscript><div class="empty-state"><strong>JavaScript is required</strong><p>LabLink needs JavaScript enabled to load equipment, bookings and reviews.</p></div></noscript>
     </main>
   </div>
+  <nav class="bottom-nav" aria-label="Quick navigation">
+    <button type="button" class="nav-item active" data-view="home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Home</span></button>
+    <button type="button" class="nav-item" data-view="discover"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Discover</span></button>
+    <button type="button" class="nav-item" data-view="bookings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8"/></svg><span>Requests</span></button>
+    <button type="button" class="nav-item" data-action="menu" aria-label="Open full navigation"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>More</span></button>
+  </nav>
   <div class="toast-region" id="toasts" aria-live="polite" aria-atomic="true"></div>
-  <dialog id="dialog" class="dialog"></dialog>
-  <script type="module" src="/app.js?v=lablink-ui-4"></script>
+  <dialog id="dialog" class="dialog" aria-label="LabLink dialog"></dialog>
+  <script type="module" src="/app.js?v=lablink-ui-6"></script>
 </body>
 </html>
